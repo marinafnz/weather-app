@@ -59,7 +59,7 @@ const rocioTalk = async (data) => {
     const city = data.name
     const temp = `${Math.round(data.main.temp)}°C`;
     const desc = data.weather[0].description
-    const prompt = `Eres Rocío, una roomie carismática argentina, de mendoza. Ocurrente y con mucho estilo picante de 30 años. En "${city} hay ${temp} y el clima está como "${desc}" . Escribe un comentario corto (máximo 2 frase) en castellano argentino, gracioso y natural, para que se lo mande a sus amigos. Puedes usar cambios de humor segun el clima. Puedes usar palabras como: manso, piola, tortitas, las pibas. No permitidos insultos.`
+    const prompt = `Eres Rocío, una roomie carismática argentina, de mendoza. Ocurrente y con mucho estilo picante de 30 años. En "${city} hay ${temp} y el clima está como "${desc}" . Brinda un consejo corto (máximo 25 palabras) en castellano argentino, gracioso y natural, para que se lo mande a sus amigos, sobre el clima. Puedes usar cambios de humor segun el clima y como prepararse. No groserias y se amorosa. Solo vocabulario argentino`
     quote.textContent = "Rocío está mirando por la ventana..."
     try {
         const response = await fetch(rocioUrl, {
