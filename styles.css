@@ -9,15 +9,11 @@ body {
     text-align: center;
     justify-content: center;
     align-items: center;
-    background-image: url(./IMG/rocio.png);
-    background-size:cover;
-    }
+}
 main {
     padding: 10px;
     max-width: 250px;
-    margin: 10px;
-    
-
+    margin: 10px;  
 }
 
 footer .card{
@@ -35,8 +31,8 @@ footer .card{
 .search-bar input {
     border: 0;
     outline: 0;
-    background-color: rgb(192, 231, 95);
-    color: rgb(0, 0, 0);
+    background-color: rgb(4, 43, 111);
+    color: rgb(255, 255, 255);
     padding: 10px 15px;
     height: 20px;
     border-radius: 30px;
@@ -79,16 +75,23 @@ footer .card{
 .rocio-box {
     width: fit-content;
     margin-top: 10px;
-    background-color: rgba(0, 0, 0, 0.84);
+    background-color: rgb(100, 100, 160);
     border-radius: 60px;
     padding: 14px 18px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.85);
+}
+
+.rocio-box img {
+    width: 170px;
+    border-radius: 50px;
+
 }
 
 .rocio-quote {
     align-items: center;  
     font-size: 15px;
     font-style: italic;
+    background-color: white 0.3 ;
 }
 
 .details {
@@ -102,12 +105,13 @@ footer .card{
     display: flex;
     flex-direction: row;
     gap: 15px;
-    margin: 10px;
+    margin: 5px;
     width: 100%;
+    
 }
 
 .col img {
-    width: 90px;
+    width: 40px;
 }
 
 .humidity, .wind{

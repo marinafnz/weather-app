@@ -1,18 +1,16 @@
-const input = document.querySelector(".search-bar input");
-const searchBtn = document.querySelector(".search-bar button");
-const weatherIcon = document.querySelector(".weather-icon");
-const weather = document.querySelector(".weather");
-const errorMessage = document.querySelector(".error");
-const quote = document.querySelector(".rocio-quote");
+import { input,searchBtn,weatherIcon,
+    weather,errorMessage,quote, apiKey,
+rocioKey,rocioUrl} from "./config.js";
+
 
 const checkWeather = async (city) => {
+    
     const cleanCity = city.trim();
+    const apiUrl = `https://api.openweathermap.org/data/2.5/weather?q=${cleanCity}&appid=${apiKey}&units=metric&lang=es`
     if (!cleanCity) return;
 
     try{
-    const apiKey = "841eab1abaeb5131eaf21b63debc5bfc";
-    const apiUrl = `https://api.openweathermap.org/data/2.5/weather?q=${cleanCity}&appid=${apiKey}&units=metric&lang=es`
-
+    
     const response = await fetch(apiUrl);
     if(!response.ok) {
         throw new Error("Ciudad no encontrada.")
@@ -28,9 +26,7 @@ const checkWeather = async (city) => {
         errorMessage.style.display = "block"
         quote.style.display = "none"
     }
-
 }
-
 
 const displayResults = (data) => {
     const iconCode = data.weather[0].icon;
@@ -38,9 +34,7 @@ const displayResults = (data) => {
     document.querySelector(".temp").textContent = `${Math.round(data.main.temp)}°C`
     document.querySelector(".city").textContent = data.name
     document.querySelector(".humidity").textContent = `${data.main.humidity}%`
-    document.querySelector(".wind").textContent = `${Math.round(data.wind.speed * 3.6)}km/h`
-
-    
+    document.querySelector(".wind").textContent = `${Math.round(data.wind.speed * 3.6)}km/h`    
     weatherIcon.src = `https://openweathermap.org/img/wn/${iconCode}@2x.png`;
     weatherIcon.alt = data.weather[0].description;
     
@@ -59,8 +53,7 @@ window.onload = () => {
 }
 
 const rocioTalk = async (data) => {
-    const rocioKey = "AQ.Ab8RN6JKBGVMnBkZGrgzvBpcbd_wgg0Kb4itKB_ATwuGybBxDA"
-    const rocioUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
+
     if (!quote || !data) return
 
     const city = data.name
